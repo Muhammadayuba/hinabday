@@ -1,0 +1,1378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday 🌸</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Cinzel:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --purple-deep: #795090;
+        --purple-mid: #7a2aaa;
+        --purple-bright: #b040e8;
+        --purple-glow: #d680ff;
+        --purple-pale: #f0d4ff;
+        --lily-pink: #f7c5d5;
+        --lily-white: #fef8ff;
+        --gold: #e0b84a;
+        --gold-light: #f5dc88;
+        --bg: #0e0018;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--lily-white);
+        font-family: "Cormorant Garamond", serif;
+        overflow-x: hidden;
+        cursor: none;
+      }
+
+      /* Custom cursor */
+      .cursor {
+        width: 14px;
+        height: 14px;
+        background: var(--purple-glow);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        transition:
+          transform 0.1s ease,
+          background 0.2s;
+        mix-blend-mode: screen;
+        transform: translate(-50%, -50%);
+      }
+      .cursor-trail {
+        width: 36px;
+        height: 36px;
+        border: 1px solid var(--purple-glow);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9998;
+        transition:
+          left 0.12s ease,
+          top 0.12s ease,
+          transform 0.1s;
+        transform: translate(-50%, -50%);
+        opacity: 0.5;
+      }
+
+      /* Floating petals */
+      .petals-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .petal {
+        position: absolute;
+        top: -60px;
+        font-size: 1.4rem;
+        animation: fall linear infinite;
+        opacity: 0.55;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(-60px) rotate(0deg);
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(110vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* Nav */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: center;
+        gap: 2.5rem;
+        padding: 1.2rem 2rem;
+        background: linear-gradient(
+          to bottom,
+          rgba(13, 0, 21, 0.95),
+          transparent
+        );
+        backdrop-filter: blur(4px);
+      }
+      nav a {
+        font-family: "Cinzel", serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--purple-pale);
+        text-decoration: none;
+        transition: color 0.3s;
+        position: relative;
+      }
+      nav a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--purple-glow);
+        transform: scaleX(0);
+        transition: transform 0.3s;
+      }
+      nav a:hover {
+        color: var(--gold-light);
+      }
+      nav a:hover::after {
+        transform: scaleX(1);
+      }
+
+      /* Hero */
+      #hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        text-align: center;
+        padding: 6rem 2rem 4rem;
+        background:
+          radial-gradient(
+            ellipse 80% 60% at 50% 20%,
+            rgba(122, 42, 170, 0.6) 0%,
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 50% 40% at 80% 80%,
+            rgba(176, 64, 232, 0.3) 0%,
+            transparent 60%
+          ),
+          var(--bg);
+        z-index: 1;
+      }
+
+      .lily-crown {
+        font-size: 3.5rem;
+        letter-spacing: 0.3em;
+        margin-bottom: 1.5rem;
+        animation: float 4s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-14px);
+        }
+      }
+
+      #hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(3rem, 9vw, 7.5rem);
+        font-weight: 700;
+        line-height: 1.05;
+        background: linear-gradient(
+          135deg,
+          var(--purple-pale),
+          var(--gold-light),
+          var(--purple-glow)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: -0.02em;
+        margin-bottom: 1rem;
+      }
+
+      #hero .subtitle {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+        color: var(--purple-pale);
+        opacity: 0.85;
+        margin-bottom: 3rem;
+        letter-spacing: 0.06em;
+      }
+
+      .scroll-hint {
+        font-family: "Cinzel", serif;
+        font-size: 0.65rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--purple-glow);
+        opacity: 0.6;
+        animation: pulse 2s ease-in-out infinite;
+        margin-top: 2rem;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.4;
+        }
+        50% {
+          opacity: 0.9;
+        }
+      }
+
+      /* Section base */
+      section {
+        position: relative;
+        z-index: 1;
+        padding: 7rem 2rem;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .section-divider {
+        text-align: center;
+        font-size: 1.5rem;
+        letter-spacing: 1.2em;
+        color: var(--purple-glow);
+        margin: 0 auto;
+        padding: 2rem 0;
+        max-width: 1100px;
+        opacity: 0.7;
+      }
+
+      /* Full-width section wrappers for distinct backgrounds */
+      .section-band {
+        width: 100%;
+        position: relative;
+        z-index: 1;
+      }
+      .section-band:nth-child(odd) {
+        background:
+          radial-gradient(
+            ellipse 100% 80% at 20% 50%,
+            rgba(122, 42, 170, 0.18) 0%,
+            transparent 70%
+          ),
+          linear-gradient(
+            180deg,
+            rgba(61, 15, 85, 0.35) 0%,
+            rgba(14, 0, 24, 0.1) 100%
+          );
+        border-top: 1px solid rgba(214, 128, 255, 0.15);
+        border-bottom: 1px solid rgba(214, 128, 255, 0.15);
+      }
+      .section-band:nth-child(even) {
+        background:
+          radial-gradient(
+            ellipse 100% 80% at 80% 50%,
+            rgba(176, 64, 232, 0.14) 0%,
+            transparent 70%
+          ),
+          linear-gradient(
+            180deg,
+            rgba(14, 0, 24, 0.1) 0%,
+            rgba(61, 15, 85, 0.3) 100%
+          );
+        border-top: 1px solid rgba(224, 184, 74, 0.12);
+        border-bottom: 1px solid rgba(224, 184, 74, 0.12);
+      }
+
+      .section-label {
+        font-family: "Cinzel", serif;
+        font-size: 0.65rem;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: var(--purple-glow);
+        margin-bottom: 0.8rem;
+        opacity: 1;
+      }
+
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 5vw, 3.8rem);
+        font-weight: 400;
+        line-height: 1.15;
+        margin-bottom: 3rem;
+        background: linear-gradient(
+          120deg,
+          var(--lily-white) 0%,
+          var(--purple-pale) 60%,
+          var(--gold-light) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* ====== POEM SECTION ====== */
+      #poem {
+        text-align: center;
+      }
+
+      .poem-card {
+        background: linear-gradient(
+          135deg,
+          rgba(122, 42, 170, 0.25),
+          rgba(61, 15, 85, 0.6)
+        );
+        border: 1px solid rgba(214, 128, 255, 0.55);
+        border-radius: 4px;
+        padding: 3.5rem 3rem;
+        position: relative;
+        box-shadow:
+          0 0 80px rgba(176, 64, 232, 0.18),
+          inset 0 0 40px rgba(122, 42, 170, 0.1);
+      }
+
+      .poem-card::before,
+      .poem-card::after {
+        content: "✦";
+        font-size: 1.5rem;
+        color: var(--gold);
+        position: absolute;
+      }
+      .poem-card::before {
+        top: 1.2rem;
+        left: 1.8rem;
+      }
+      .poem-card::after {
+        bottom: 1.2rem;
+        right: 1.8rem;
+      }
+
+      .poem-placeholder {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: clamp(1.1rem, 2vw, 1.45rem);
+        line-height: 2.1;
+        color: var(--purple-pale);
+        opacity: 0.6;
+        white-space: pre-line;
+        letter-spacing: 0.02em;
+      }
+
+      .poem-note {
+        margin-top: 2rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.1em;
+        color: var(--purple-glow);
+        opacity: 0.5;
+        font-family: "Cinzel", serif;
+      }
+
+      /* ====== APPRECIATION SECTION ====== */
+      #appreciation {
+        text-align: center;
+      }
+
+      .appreciation-card {
+        background: linear-gradient(
+          160deg,
+          rgba(45, 10, 61, 0.7),
+          rgba(13, 0, 21, 0.8)
+        );
+        border: 1px solid rgba(212, 168, 67, 0.25);
+        border-radius: 4px;
+        padding: 4rem 3.5rem;
+        position: relative;
+        font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+        line-height: 2;
+        color: var(--lily-white);
+        opacity: 0.88;
+        box-shadow: 0 0 80px rgba(212, 168, 67, 0.04);
+      }
+
+      .appreciation-card .quote-mark {
+        font-family: "Playfair Display", serif;
+        font-size: 6rem;
+        line-height: 0;
+        vertical-align: -2.5rem;
+        color: var(--gold);
+        opacity: 0.4;
+        margin-right: 0.2rem;
+      }
+
+      .appreciation-placeholder {
+        font-style: italic;
+        color: var(--purple-pale);
+        opacity: 0.55;
+        white-space: pre-line;
+      }
+
+      .appreciation-note {
+        margin-top: 2rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.1em;
+        color: var(--gold);
+        opacity: 0.45;
+        font-family: "Cinzel", serif;
+      }
+
+      /* ====== CHARACTERS SECTION ====== */
+      #characters {
+        text-align: center;
+      }
+
+      .characters-intro {
+        font-size: clamp(1rem, 1.8vw, 1.3rem);
+        font-style: italic;
+        color: var(--purple-pale);
+        opacity: 0.8;
+        margin-bottom: 3.5rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.8;
+      }
+
+      .char-group {
+        margin-bottom: 4rem;
+      }
+
+      .char-group-name {
+        font-family: "Cinzel", serif;
+        font-size: 0.7rem;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 1.5rem;
+        opacity: 0.75;
+      }
+
+      .char-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.5rem;
+        justify-items: center;
+      }
+
+      .char-card {
+        width: 100%;
+        max-width: 320px;
+        border-radius: 4px;
+        overflow: hidden;
+        border: 1px solid rgba(155, 48, 208, 0.3);
+        position: relative;
+        transition:
+          transform 0.4s ease,
+          box-shadow 0.4s ease;
+        background: var(--purple-deep);
+        cursor: none;
+      }
+
+      .char-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 60px rgba(155, 48, 208, 0.35);
+        border-color: var(--purple-glow);
+      }
+
+      .char-card img {
+        width: 100%;
+        height: 320px;
+        object-fit: cover;
+        object-position: top;
+        display: block;
+        filter: saturate(0.9) contrast(1.05);
+        transition: filter 0.4s;
+      }
+
+      .char-card:hover img {
+        filter: saturate(1.1) contrast(1.1);
+      }
+
+      .char-card .char-name {
+        padding: 1rem 1.2rem;
+        font-family: "Playfair Display", serif;
+        font-size: 1.05rem;
+        font-style: italic;
+        color: var(--purple-pale);
+        background: linear-gradient(
+          to top,
+          rgba(13, 0, 21, 0.95),
+          rgba(45, 10, 61, 0.8)
+        );
+        text-align: center;
+        letter-spacing: 0.04em;
+      }
+
+      .char-card .char-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          transparent 55%,
+          rgba(13, 0, 21, 0.85)
+        );
+        pointer-events: none;
+      }
+
+      /* ====== ENCOURAGEMENT SECTION ====== */
+      #encouragement {
+        text-align: center;
+      }
+
+      .enc-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 1rem;
+      }
+
+      .enc-card {
+        background: linear-gradient(
+          145deg,
+          rgba(45, 10, 61, 0.65),
+          rgba(13, 0, 21, 0.75)
+        );
+        border: 1px solid rgba(155, 48, 208, 0.25);
+        border-radius: 4px;
+        padding: 2.5rem 2rem;
+        text-align: left;
+        position: relative;
+        transition:
+          transform 0.35s,
+          box-shadow 0.35s,
+          border-color 0.3s;
+      }
+
+      .enc-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 50px rgba(155, 48, 208, 0.2);
+        border-color: var(--purple-glow);
+      }
+
+      .enc-card .enc-icon {
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+
+      .enc-card .enc-category {
+        font-family: "Cinzel", serif;
+        font-size: 0.62rem;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: var(--gold);
+        opacity: 0.75;
+        margin-bottom: 0.8rem;
+      }
+
+      .enc-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.35rem;
+        font-weight: 400;
+        color: var(--purple-pale);
+        margin-bottom: 1rem;
+        line-height: 1.3;
+      }
+
+      .enc-card p {
+        font-size: 1rem;
+        line-height: 1.9;
+        color: var(--lily-white);
+        opacity: 0.78;
+      }
+
+      .enc-card .enc-accent {
+        position: absolute;
+        bottom: 1.2rem;
+        right: 1.5rem;
+        font-size: 2rem;
+        opacity: 0.12;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 4rem 2rem 5rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      footer .lily {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        display: block;
+        animation: float 5s ease-in-out infinite;
+      }
+
+      footer p {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 1.15rem;
+        color: var(--purple-pale);
+        opacity: 0.55;
+        letter-spacing: 0.05em;
+      }
+
+      /* Glow line separators */
+      .glow-line {
+        width: 80px;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--purple-glow),
+          transparent
+        );
+        margin: 0 auto 1rem;
+      }
+
+      /* Reveal animation */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Stars background */
+      .stars {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .star {
+        position: absolute;
+        border-radius: 50%;
+        background: white;
+        animation: twinkle ease-in-out infinite;
+      }
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.8;
+          transform: scale(1.5);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        nav {
+          gap: 1.2rem;
+          flex-wrap: wrap;
+          padding: 1rem;
+        }
+        nav a {
+          font-size: 0.65rem;
+        }
+        .poem-card,
+        .appreciation-card {
+          padding: 2rem 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-trail" id="cursorTrail"></div>
+
+    <!-- Stars -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Falling petals -->
+    <div class="petals-bg" id="petals"></div>
+
+    <!-- NAV -->
+    <nav>
+      <a href="#poem">Poem</a>
+      <a href="#appreciation">Appreciation</a>
+      <a href="#characters">Characters</a>
+      <a href="#encouragement">Encouragement</a>
+    </nav>
+
+    <!-- HERO -->
+    <div id="hero">
+      <div class="lily-crown">🌸 🌷 🌸</div>
+      <h1>Happy Birthday</h1>
+      <p class="subtitle">To My TWIN</p>
+      <div class="glow-line"></div>
+      <p class="scroll-hint">↓ scroll to celebrate ↓</p>
+    </div>
+
+    <!-- POEM -->
+    <div class="section-divider">✦ · · · · ✦ · · · · ✦</div>
+    <section id="poem" class="reveal">
+      <p class="section-label">Section One</p>
+      <h2 class="section-title">A Poem, Just for You</h2>
+      <div class="glow-line"></div>
+      <br />
+      <div class="poem-card">
+        <p class="poem-placeholder"></p>
+        <p class="poem-note">
+          ✦ The sky of May 11th must’ve shined so bright, because it reflects
+          within your values, and perhaps your smile. The hospital must’ve
+          turned warm when you arrived. The sun must’ve shone so brightly, while
+          the wind blew ever so gently. How welcoming the world must’ve been to
+          you, for you are as warm as the sun on a weekend morning. Your hope
+          and resilience, as bright and beautiful as nebulae. With unmatched
+          strength, you keep moving forward toward your goals. A Gladiolus of a
+          person you are. How the heavens themselves must miss you while you
+          remain here. ✦
+        </p>
+      </div>
+    </section>
+
+    <!-- APPRECIATION -->
+    <div class="section-divider">✦ · · · · ✦ · · · · ✦</div>
+    <section id="appreciation" class="reveal">
+      <p class="section-label">Section Two</p>
+      <h2 class="section-title">Me yapping about you</h2>
+      <div class="glow-line"></div>
+
+      <br />
+      <div class="appreciation-card">
+        <span class="quote-mark">"</span>
+        <p class="appreciation-placeholder"></p>
+        <p class="appreciation-note">
+          ✦ Hello Yura, First of all, happy birthday, and congratulations on
+          turning 17. I pray that Allah blesses this new year of your life with
+          happiness, good health, good grades, and everything you’ve ever
+          wanted… (plus Robux), maybe. You’ve been through a lot this past year,
+          yet you’re still going strong and pushing harder than ever, and
+          honestly, that’s amazing to see. So please keep going like that. Don’t
+          let setbacks get to you this year. You’re far better and far stronger
+          than you think you are. I really wanted to say more, but my brain is
+          genuinely blank right now rough day, and I had to finish this last
+          minute. Sorry. But seriously, happy 17th birthday, and good luck with
+          your senior year, twin!!!!, stay away from the cheese gng.✦
+        </p>
+      </div>
+    </section>
+
+    <!-- CHARACTERS -->
+    <div class="section-divider">✦ · · · · ✦ · · · · ✦</div>
+    <section id="characters" class="reveal">
+      <p class="section-label">Section Three</p>
+      <h2 class="section-title">Your Favorites That I Know Of</h2>
+      <div class="glow-line"></div>
+      <p class="characters-intro">
+        From the shadows of Raccoon City to the fog of Monster's Düsseldorf —
+        here are the characters that live rent-free in your head. I see you,
+        twin. 🖤
+      </p>
+
+      <!-- Leon Kennedy -->
+      <div class="char-group reveal">
+        <p class="char-group-name">Resident Evil · Leon S. Kennedy</p>
+        <div class="char-cards">
+          <div class="char-card">
+            <img
+              src="https://www.rpgsite.net/images/screenshots/000/046/780/original/RE4-Leon-Concept.jpg"
+              onerror="
+                this.src =
+                  'https://upload.wikimedia.org/wikipedia/en/thumb/9/94/Leon_Kennedy_-_Resident_Evil_4_Remake.jpg/220px-Leon_Kennedy_-_Resident_Evil_4_Remake.jpg'
+              "
+              alt="Leon Kennedy"
+            />
+            <div class="char-overlay"></div>
+            <div class="char-name">Leon S. Kennedy</div>
+          </div>
+          <div class="char-card">
+            <img
+              src="https://staticg.sportskeeda.com/editor/2023/03/de0ac-16793028895838-1920.jpg"
+              onerror="
+                this.src =
+                  'https://upload.wikimedia.org/wikipedia/en/thumb/9/94/Leon_Kennedy_-_Resident_Evil_4_Remake.jpg/220px-Leon_Kennedy_-_Resident_Evil_4_Remake.jpg'
+              "
+              alt="Leon Kennedy RE4 Remake"
+            />
+            <div class="char-overlay"></div>
+            <div class="char-name">RE4 Remake</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gojo Satoru -->
+      <div class="char-group reveal">
+        <p class="char-group-name">Jujutsu Kaisen · Gojo Satoru</p>
+        <div class="char-cards">
+          <div class="char-card">
+            <img
+              src="https://staticg.sportskeeda.com/editor/2023/01/4aaab-16739155523285-1920.jpg"
+              onerror="
+                this.src =
+                  'https://upload.wikimedia.org/wikipedia/en/2/2a/Gojo_Satoru.jpg'
+              "
+              alt="Gojo Satoru"
+            />
+            <div class="char-overlay"></div>
+            <div class="char-name">Gojo Satoru</div>
+          </div>
+          <div class="char-card">
+            <img
+              src="https://staticg.sportskeeda.com/editor/2023/02/ef6b5-16776049095406-1920.jpg"
+              onerror="
+                this.src =
+                  'https://upload.wikimedia.org/wikipedia/en/2/2a/Gojo_Satoru.jpg'
+              "
+              alt="Gojo Satoru Infinity"
+            />
+            <div class="char-overlay"></div>
+            <div class="char-name">The Strongest</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Johan Liebert -->
+      <div class="char-group reveal">
+        <p class="char-group-name">Monster · Johan Liebert</p>
+        <div class="char-cards">
+          <div class="char-card">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/en/6/68/Johan_Liebert.png"
+              onerror="
+                this.src =
+                  'https://i.pinimg.com/originals/8f/3a/bd/8f3abd1e7c4e5a1c8d5bef543f8fe09b.jpg'
+              "
+              alt="Johan Liebert"
+            />
+            <div class="char-overlay"></div>
+            <div class="char-name">Johan Liebert</div>
+          </div>
+          <div class="char-card">
+            <img
+              src="https://i.pinimg.com/originals/45/a4/1f/45a41fb5ded39024ab44c6c0e23e0d2e.jpg"
+              onerror="
+                this.src =
+                  'https://upload.wikimedia.org/wikipedia/en/6/68/Johan_Liebert.png'
+              "
+              alt="Johan Liebert Monster Anime"
+            />
+            <div class="char-overlay"></div>
+            <div class="char-name">The Monster</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RDR -->
+      <div class="char-group reveal">
+        <p class="char-group-name">
+          Red Dead Redemption · Arthur Morgan & John Marston
+        </p>
+        <div class="char-cards">
+          <div class="char-card">
+            <img
+              src="https://staticg.sportskeeda.com/editor/2022/09/6a9b3-16627218327756-1920.jpg"
+              onerror="
+                this.src =
+                  'https://upload.wikimedia.org/wikipedia/en/thumb/6/6d/Arthur_Morgan.jpg/220px-Arthur_Morgan.jpg'
+              "
+              alt="Arthur Morgan RDR2"
+            />
+            <div class="char-overlay"></div>
+            <div class="char-name">Arthur Morgan</div>
+          </div>
+          <div class="char-card">
+            <img
+              src="https://staticg.sportskeeda.com/editor/2022/06/55b6a-16557375397406-1920.jpg"
+              onerror="
+                this.src =
+                  'https://upload.wikimedia.org/wikipedia/en/thumb/7/73/John_Marston_RDR2.png/220px-John_Marston_RDR2.png'
+              "
+              alt="John Marston RDR"
+            />
+            <div class="char-overlay"></div>
+            <div class="char-name">John Marston</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ben & Ash SBG -->
+      <div class="char-group reveal">
+        <p class="char-group-name">
+          School Bus Graveyard (Webtoon) · Ben Clark & Ashlyn Banner
+        </p>
+        <div class="char-cards">
+          <!-- Ben Clark -->
+          <div
+            class="char-card"
+            style="min-height: 340px; display: flex; flex-direction: column"
+          >
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 2rem 1.5rem;
+                background: linear-gradient(
+                  160deg,
+                  rgba(30, 10, 50, 0.9),
+                  rgba(13, 0, 21, 0.95)
+                );
+                position: relative;
+              "
+            >
+              <!-- SVG silhouette of Ben -->
+              <svg
+                width="100"
+                height="140"
+                viewBox="0 0 100 140"
+                xmlns="http://www.w3.org/2000/svg"
+                style="
+                  margin-bottom: 1rem;
+                  filter: drop-shadow(0 0 12px rgba(155, 48, 208, 0.5));
+                "
+              >
+                <!-- Body -->
+                <rect
+                  x="28"
+                  y="65"
+                  width="44"
+                  height="55"
+                  rx="4"
+                  fill="#3a1050"
+                />
+                <!-- Head -->
+                <circle cx="50" cy="48" r="22" fill="#c49a6c" />
+                <!-- Hair - dark short -->
+                <ellipse cx="50" cy="30" rx="22" ry="12" fill="#1a0a2e" />
+                <rect
+                  x="28"
+                  y="30"
+                  width="44"
+                  height="18"
+                  rx="0"
+                  fill="#1a0a2e"
+                />
+                <!-- Eyes - calm/closed look -->
+                <line
+                  x1="38"
+                  y1="47"
+                  x2="46"
+                  y2="47"
+                  stroke="#2d0a3d"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="54"
+                  y1="47"
+                  x2="62"
+                  y2="47"
+                  stroke="#2d0a3d"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <!-- Neutral mouth -->
+                <line
+                  x1="43"
+                  y1="57"
+                  x2="57"
+                  y2="57"
+                  stroke="#2d0a3d"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+                <!-- Covering mouth hand hint -->
+                <rect
+                  x="38"
+                  y="54"
+                  width="24"
+                  height="8"
+                  rx="4"
+                  fill="#b8865a"
+                  opacity="0.5"
+                />
+              </svg>
+              <div
+                style="
+                  font-family: &quot;Cinzel&quot;, serif;
+                  font-size: 0.6rem;
+                  letter-spacing: 0.3em;
+                  color: var(--gold);
+                  opacity: 0.7;
+                  margin-bottom: 0.5rem;
+                  text-transform: uppercase;
+                "
+              >
+                Ben Clark
+              </div>
+              <p
+                style="
+                  font-size: 0.85rem;
+                  font-style: italic;
+                  color: var(--purple-pale);
+                  opacity: 0.65;
+                  line-height: 1.6;
+                  text-align: center;
+                "
+              >
+                Quiet. Unreadable. Dangerous when pushed.<br />Covers his mouth.
+                Says more in silence than most say in words.
+              </p>
+              <div
+                style="
+                  position: absolute;
+                  top: 1rem;
+                  right: 1rem;
+                  font-size: 1.2rem;
+                  opacity: 0.15;
+                "
+              >
+                🤫
+              </div>
+            </div>
+            <div class="char-name">Ben Clark · SBG</div>
+          </div>
+
+          <!-- Ashlyn Banner -->
+          <div
+            class="char-card"
+            style="min-height: 340px; display: flex; flex-direction: column"
+          >
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 2rem 1.5rem;
+                background: linear-gradient(
+                  160deg,
+                  rgba(30, 10, 50, 0.9),
+                  rgba(13, 0, 21, 0.95)
+                );
+                position: relative;
+              "
+            >
+              <!-- SVG silhouette of Ashlyn -->
+              <svg
+                width="100"
+                height="140"
+                viewBox="0 0 100 140"
+                xmlns="http://www.w3.org/2000/svg"
+                style="
+                  margin-bottom: 1rem;
+                  filter: drop-shadow(0 0 12px rgba(155, 48, 208, 0.5));
+                "
+              >
+                <!-- Body -->
+                <rect
+                  x="30"
+                  y="68"
+                  width="40"
+                  height="52"
+                  rx="4"
+                  fill="#2d3a50"
+                />
+                <!-- Two long braids -->
+                <rect
+                  x="22"
+                  y="50"
+                  width="10"
+                  height="75"
+                  rx="5"
+                  fill="#c0522a"
+                />
+                <rect
+                  x="68"
+                  y="50"
+                  width="10"
+                  height="75"
+                  rx="5"
+                  fill="#c0522a"
+                />
+                <!-- Head -->
+                <circle cx="50" cy="46" r="20" fill="#d4956a" />
+                <!-- Hair top - ginger -->
+                <ellipse cx="50" cy="30" rx="20" ry="10" fill="#c0522a" />
+                <rect
+                  x="30"
+                  y="28"
+                  width="40"
+                  height="20"
+                  rx="0"
+                  fill="#c0522a"
+                />
+                <!-- Freckles -->
+                <circle cx="41" cy="48" r="1.2" fill="#a0602a" opacity="0.7" />
+                <circle cx="44" cy="52" r="1" fill="#a0602a" opacity="0.7" />
+                <circle cx="56" cy="48" r="1.2" fill="#a0602a" opacity="0.7" />
+                <circle cx="59" cy="52" r="1" fill="#a0602a" opacity="0.7" />
+                <!-- Deadpan eyes -->
+                <ellipse cx="42" cy="45" rx="4" ry="3.5" fill="#4a6640" />
+                <ellipse cx="58" cy="45" rx="4" ry="3.5" fill="#4a6640" />
+                <circle cx="42" cy="45" r="2" fill="#1a0a0a" />
+                <circle cx="58" cy="45" r="2" fill="#1a0a0a" />
+                <!-- Flat mouth -->
+                <line
+                  x1="44"
+                  y1="55"
+                  x2="56"
+                  y2="55"
+                  stroke="#8a4a2a"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+                <!-- Earbuds hint -->
+                <circle
+                  cx="30"
+                  cy="46"
+                  r="3"
+                  fill="#222"
+                  stroke="#9b30d0"
+                  stroke-width="1"
+                />
+                <circle
+                  cx="70"
+                  cy="46"
+                  r="3"
+                  fill="#222"
+                  stroke="#9b30d0"
+                  stroke-width="1"
+                />
+              </svg>
+              <div
+                style="
+                  font-family: &quot;Cinzel&quot;, serif;
+                  font-size: 0.6rem;
+                  letter-spacing: 0.3em;
+                  color: var(--gold);
+                  opacity: 0.7;
+                  margin-bottom: 0.5rem;
+                  text-transform: uppercase;
+                "
+              >
+                Ashlyn Banner
+              </div>
+              <p
+                style="
+                  font-size: 0.85rem;
+                  font-style: italic;
+                  color: var(--purple-pale);
+                  opacity: 0.65;
+                  line-height: 1.6;
+                  text-align: center;
+                "
+              >
+                Ginger braids. Green eyes. Deadpan face.<br />Loner with
+                leadership energy. Always has her earbuds in.
+              </p>
+              <div
+                style="
+                  position: absolute;
+                  top: 1rem;
+                  right: 1rem;
+                  font-size: 1.2rem;
+                  opacity: 0.15;
+                "
+              >
+                🎧
+              </div>
+            </div>
+            <div class="char-name">Ashlyn Banner · SBG</div>
+          </div>
+        </div>
+        <p
+          style="
+            font-size: 0.75rem;
+            font-style: italic;
+            color: var(--purple-glow);
+            opacity: 0.45;
+            margin-top: 1rem;
+          "
+        >
+          ✦ Official art belongs to Red (@lilredbeany) on Webtoon — read School
+          Bus Graveyard every Wednesday ✦
+        </p>
+      </div>
+    </section>
+
+    <!-- ENCOURAGEMENT -->
+    <div class="section-divider">✦ · · · · ✦ · · · · ✦</div>
+    <section id="encouragement" class="reveal">
+      <p class="section-label">Section Four</p>
+      <h2 class="section-title">For Every Part of You</h2>
+      <div class="glow-line"></div>
+      <br />
+
+      <div class="enc-grid">
+        <!-- Health -->
+        <div class="enc-card reveal">
+          <span class="enc-icon">🌷</span>
+          <p class="enc-category">Your Health</p>
+          <h3>Your body is worth fighting for</h3>
+          <p>
+            You've been through more than most people will ever understand, and
+            you're still here, still standing, still smiling through it all.
+            Every hard day you've faced has proven just how strong you really
+            are. Your healing isn't linear, and that's okay. Rest when you need
+            to, push when you're ready, and know that taking care of yourself is
+            never weakness. You deserve to feel good. You deserve energy and
+            peace and days where your body doesn't feel like a battle. Those
+            days are coming, and you're walking toward them.
+          </p>
+          <span class="enc-accent">🌿</span>
+        </div>
+
+        <!-- Education -->
+        <div class="enc-card reveal">
+          <span class="enc-icon">✨</span>
+          <p class="enc-category">Your Education</p>
+          <h3>Your mind is one of your greatest gifts</h3>
+          <p>
+            You are so much smarter than you give yourself credit for. Every
+            assignment, every late night, every moment you wanted to quit but
+            didn't that's character being built. School isn't always kind but
+            you show up anyway, and that matters. Your future is being shaped by
+            the choices you make right now, and from where I stand, it looks
+            incredible. There's a version of you on the other side of every exam
+            and deadline that is so proud of how far you went. Keep going. The
+            world needs what you have to offer.
+          </p>
+          <span class="enc-accent">📖</span>
+        </div>
+
+        <!-- Overall / Soul -->
+        <div class="enc-card reveal">
+          <span class="enc-icon">🖤</span>
+          <p class="enc-category">Your Soul</p>
+          <h3>You are exactly who you're supposed to be</h3>
+          <p>
+            You love horror and the dark and things that make most people look
+            away and that's not weird, that's depth. You feel things deeply, you
+            notice things others miss, and there's a kind of beauty in the way
+            you move through the world. Don't let anyone dull that. Your
+            softness and your edge, your humor and your heart, your love for
+            lily flowers and purple and animated things that terrify normal
+            people all of it is perfectly, wonderfully you. Never shrink
+            yourself to fit spaces that weren't built for you.
+          </p>
+          <span class="enc-accent">💜</span>
+        </div>
+
+        <!-- Just for her -->
+        <div
+          class="enc-card reveal"
+          style="border-color: rgba(212, 168, 67, 0.3)"
+        >
+          <span class="enc-icon">🎮</span>
+          <p class="enc-category">From Your Twin</p>
+          <h3>You are loved exactly as you are</h3>
+          <p>
+            I know you like characters who carry the weight of the world in
+            their eyes — Leon, Arthur, Johan, Gojo — people who hurt but keep
+            going. I think there's something of you in them. You keep going too,
+            every single day. And just like CoryxKenshin shouts at a jump scare
+            and keeps playing, you face whatever scares you and push through it
+            anyway. That's not nothing. That's everything. Happy birthday, Twin.
+            I'm so glad you exist. The world is genuinely a better, weirder,
+            more interesting place because of you. 💜
+          </p>
+          <span class="enc-accent">🌸</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <span class="lily">🌷</span>
+      <p>Made with love & 2 monster cans, just for you.</p>
+      <p>
+        Oh yeah I left a surprise in here.....(HINT) it's get-back for last
+        year's april fools lol
+      </p>
+    </footer>
+
+    <script>
+      // Cursor
+      const cursor = document.getElementById("cursor");
+      const trail = document.getElementById("cursorTrail");
+      document.addEventListener("mousemove", (e) => {
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+        setTimeout(() => {
+          trail.style.left = e.clientX + "px";
+          trail.style.top = e.clientY + "px";
+        }, 80);
+      });
+
+      // Stars
+      const starsContainer = document.getElementById("stars");
+      for (let i = 0; i < 120; i++) {
+        const s = document.createElement("div");
+        s.classList.add("star");
+        const size = Math.random() * 2.5 + 0.5;
+        s.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      animation-duration: ${2 + Math.random() * 5}s;
+      animation-delay: ${Math.random() * 6}s;
+    `;
+        starsContainer.appendChild(s);
+      }
+
+      // Petals
+      const petalsContainer = document.getElementById("petals");
+      const petalEmojis = ["🌸", "🌷", "💜", "✨", "🌺"];
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement("div");
+        p.classList.add("petal");
+        p.textContent =
+          petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+        p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      animation-duration: ${8 + Math.random() * 14}s;
+      animation-delay: ${Math.random() * 12}s;
+      font-size: ${0.9 + Math.random() * 1.2}rem;
+    `;
+        petalsContainer.appendChild(p);
+      }
+
+      // Scroll reveal
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              observer.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      reveals.forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
